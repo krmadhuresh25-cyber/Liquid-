@@ -1,13 +1,4 @@
-      - name: Build Debug APK
-        env:
-          GRADLE_OPTS: "-Xmx3072m -XX:MaxMetaspaceSize=768m"
-        run: |
-          if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --no-daemon --stacktrace
-          else
-            gradle assembleDebug --no-daemon --stacktrace
-          fi
-          
+name: Build Debug APK
 on:
   push:
     branches:
@@ -32,11 +23,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
+        env:
+          GRADLE_OPTS: "-Xmx3072m -XX:MaxMetaspaceSize=768m"
         run: |
           if [ -x ./gradlew ]; then
-            ./gradlew assembleDebug --stacktrace
+            ./gradlew assembleDebug --no-daemon --stacktrace
           else
-            gradle assembleDebug --stacktrace
+            gradle assembleDebug --no-daemon --stacktrace
           fi
 
       - name: Upload APK
